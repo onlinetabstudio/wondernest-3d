@@ -298,7 +298,7 @@
       color: var(--muted);
     }
 
-    /* Live Analog Clock & Calendar Widget */
+    /* Live Teddy Bear Analog Clock & Calendar Widget */
     .utility-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
@@ -327,30 +327,80 @@
       margin-bottom: 0.6rem;
     }
 
-    /* Analog Clock Dial */
-    .analog-clock {
-      width: 180px;
-      height: 180px;
-      border: 8px solid var(--accent);
-      border-radius: 50%;
-      margin: 0.8rem auto 1rem;
+    /* Cute Teddy Bear Analog Clock Dial */
+    .teddy-clock-wrap {
       position: relative;
-      background: #f8fafc;
-      box-shadow: inset 0 4px 12px rgba(15, 23, 42, 0.12), 0 8px 20px rgba(37, 99, 235, 0.16);
+      width: 210px;
+      height: 210px;
+      margin: 1rem auto 1.2rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
     }
 
+    /* Teddy Ears */
+    .teddy-ear {
+      position: absolute;
+      top: -12px;
+      width: 68px;
+      height: 68px;
+      background: #c68642;
+      border: 6px solid #8d5524;
+      border-radius: 50%;
+      z-index: 0;
+    }
+    .teddy-ear.left { left: 10px; }
+    .teddy-ear.right { right: 10px; }
+
+    .teddy-ear::after {
+      content: '';
+      position: absolute;
+      inset: 12px;
+      background: #f5d0a9;
+      border-radius: 50%;
+    }
+
+    /* Teddy Face / Clock Dial */
+    .analog-clock {
+      width: 196px;
+      height: 196px;
+      border: 8px solid #8d5524;
+      border-radius: 50%;
+      position: relative;
+      background: radial-gradient(circle at center, #fffaf0 55%, #f5d0a9 100%);
+      box-shadow: inset 0 4px 12px rgba(141, 85, 36, 0.18), 0 8px 20px rgba(141, 85, 36, 0.2);
+      z-index: 1;
+    }
+
+    /* Cute Teddy Nose behind center */
+    .teddy-nose {
+      position: absolute;
+      top: 56%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 24px;
+      height: 16px;
+      background: #5c3317;
+      border-radius: 50%;
+      opacity: 0.22;
+      z-index: 1;
+    }
+
+    /* Numbers 1 to 12 */
     .clock-num {
       position: absolute;
-      font-size: 0.85rem;
+      width: 24px;
+      height: 24px;
+      text-align: center;
+      line-height: 24px;
+      font-size: 0.88rem;
       font-weight: 800;
-      color: #0f172a;
+      color: #5c3317;
+      transform: translate(-50%, -50%);
+      z-index: 2;
     }
 
-    .num-12 { top: 6px; left: 50%; transform: translateX(-50%); }
-    .num-3  { right: 8px; top: 50%; transform: translateY(-50%); }
-    .num-6  { bottom: 6px; left: 50%; transform: translateX(-50%); }
-    .num-9  { left: 8px; top: 50%; transform: translateY(-50%); }
-
+    /* Clock Hands */
     .clock-hand {
       position: absolute;
       bottom: 50%;
@@ -360,40 +410,40 @@
     }
 
     .hour-hand {
-      width: 5px;
+      width: 6px;
       height: 46px;
-      background: #0f172a;
-      margin-left: -2.5px;
-      z-index: 2;
+      background: #5c3317;
+      margin-left: -3px;
+      z-index: 3;
     }
 
     .minute-hand {
       width: 4px;
-      height: 62px;
-      background: #334155;
+      height: 64px;
+      background: #8d5524;
       margin-left: -2px;
-      z-index: 3;
+      z-index: 4;
     }
 
     .second-hand {
       width: 2px;
-      height: 68px;
+      height: 70px;
       background: #ef4444;
       margin-left: -1px;
-      z-index: 4;
+      z-index: 5;
     }
 
     .clock-center {
-      width: 12px;
-      height: 12px;
-      background: #0f172a;
-      border: 2px solid #ef4444;
+      width: 14px;
+      height: 14px;
+      background: #5c3317;
+      border: 3px solid #f59e0b;
       border-radius: 50%;
       position: absolute;
       top: 50%;
       left: 50%;
       transform: translate(-50%, -50%);
-      z-index: 5;
+      z-index: 6;
     }
 
     #live-time {
@@ -596,26 +646,27 @@
     </div>
   </section>
 
-  <!-- Live Analog Clock & Calendar Section -->
+  <!-- Live Teddy Bear Analog Clock & Calendar Section -->
   <section id="live-utility">
     <div class="section-title">
       <h2>Live Clock &amp; School Calendar</h2>
-      <p>Real-time IST analog clock and interactive monthly calendar.</p>
+      <p>Real-time IST Teddy Bear analog clock and interactive monthly calendar.</p>
     </div>
 
     <div class="utility-grid">
-      <!-- Live Analog Clock -->
+      <!-- Live Teddy Analog Clock -->
       <div class="widget-card">
         <span class="live-badge">● LIVE TIME • IST</span>
-        <div class="analog-clock">
-          <span class="clock-num num-12">12</span>
-          <span class="clock-num num-3">3</span>
-          <span class="clock-num num-6">6</span>
-          <span class="clock-num num-9">9</span>
-          <div class="clock-hand hour-hand" id="hour-hand"></div>
-          <div class="clock-hand minute-hand" id="minute-hand"></div>
-          <div class="clock-hand second-hand" id="second-hand"></div>
-          <div class="clock-center"></div>
+        <div class="teddy-clock-wrap">
+          <div class="teddy-ear left"></div>
+          <div class="teddy-ear right"></div>
+          <div class="analog-clock" id="analog-clock">
+            <div class="teddy-nose"></div>
+            <div class="clock-hand hour-hand" id="hour-hand"></div>
+            <div class="clock-hand minute-hand" id="minute-hand"></div>
+            <div class="clock-hand second-hand" id="second-hand"></div>
+            <div class="clock-center"></div>
+          </div>
         </div>
         <div id="live-time">--:--:-- --</div>
         <div id="live-date">Loading date...</div>
@@ -707,7 +758,22 @@
       btn.classList.add('active');
     }
 
-    // 3. Live IST Analog + Digital Clock
+    // 3. Place numbers 1 to 12 evenly around the Teddy clock dial
+    const clockDial = document.getElementById('analog-clock');
+    for (let num = 1; num <= 12; num++) {
+      const angle = (num * 30 - 90) * (Math.PI / 180);
+      const radius = 72;
+      const x = 90 + radius * Math.cos(angle);
+      const y = 90 + radius * Math.sin(angle);
+      const el = document.createElement('span');
+      el.className = 'clock-num';
+      el.textContent = num;
+      el.style.left = `${x}px`;
+      el.style.top = `${y}px`;
+      clockDial.appendChild(el);
+    }
+
+    // 4. Live IST Analog + Digital Clock
     function updateClock() {
       const now = new Date();
       const istString = now.toLocaleString('en-US', { timeZone: 'Asia/Kolkata' });
@@ -746,7 +812,7 @@
     updateClock();
     setInterval(updateClock, 1000);
 
-    // 4. Interactive Boxed Monthly Calendar
+    // 5. Interactive Boxed Monthly Calendar
     let currentCalDate = new Date();
 
     function renderCalendar() {
