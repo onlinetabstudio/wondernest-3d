@@ -515,6 +515,73 @@
       font-weight: 800;
     }
 
+    /* Holiday Highlight & Monthly List */
+    .cal-table td.holiday {
+      background: #fef2f2;
+      color: #dc2626;
+      font-weight: 700;
+      cursor: pointer;
+      position: relative;
+    }
+
+    .cal-table td.holiday::after {
+      content: '';
+      display: block;
+      width: 5px;
+      height: 5px;
+      background: #dc2626;
+      border-radius: 50%;
+      margin: 2px auto 0;
+    }
+
+    .cal-table td.holiday.today {
+      background: var(--accent);
+      color: #ffffff;
+    }
+
+    .cal-table td.holiday.today::after {
+      background: #fef08a;
+    }
+
+    .holiday-list-box {
+      margin-top: 1rem;
+      text-align: left;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 0.9rem 1rem;
+    }
+
+    .holiday-list-box h4 {
+      font-size: 0.88rem;
+      color: #0f172a;
+      margin-bottom: 0.5rem;
+    }
+
+    .holiday-item {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-size: 0.85rem;
+      color: #334155;
+      padding: 0.3rem 0;
+      border-bottom: 1px dashed #e2e8f0;
+    }
+
+    .holiday-item:last-child {
+      border-bottom: none;
+    }
+
+    .holiday-date-pill {
+      background: #fee2e2;
+      color: #dc2626;
+      font-weight: 700;
+      font-size: 0.78rem;
+      padding: 0.15rem 0.55rem;
+      border-radius: 6px;
+      white-space: nowrap;
+    }
+
     /* Footer */
     footer {
       text-align: center;
@@ -650,7 +717,7 @@
   <section id="live-utility">
     <div class="section-title">
       <h2>Live Clock &amp; School Calendar</h2>
-      <p>Real-time IST Teddy Bear analog clock and interactive monthly calendar.</p>
+      <p>Real-time IST Teddy Bear analog clock, monthly calendar, and holiday list.</p>
     </div>
 
     <div class="utility-grid">
@@ -672,7 +739,7 @@
         <div id="live-date">Loading date...</div>
       </div>
 
-      <!-- Table Format Monthly Calendar -->
+      <!-- Table Format Monthly Calendar with Holidays -->
       <div class="widget-card">
         <div class="cal-header">
           <button class="cal-btn" onclick="changeMonth(-1)">&#9664;</button>
@@ -687,6 +754,12 @@
           </thead>
           <tbody id="cal-body"></tbody>
         </table>
+
+        <!-- Monthly Holidays List -->
+        <div class="holiday-list-box" id="holiday-list-box">
+          <h4>Holidays This Month</h4>
+          <div id="holiday-list"></div>
+        </div>
       </div>
     </div>
   </section>
@@ -812,7 +885,23 @@
     updateClock();
     setInterval(updateClock, 1000);
 
-    // 5. Interactive Boxed Monthly Calendar
+    // 5. Interactive Boxed Monthly Calendar with National Holidays
+    const holidays = {
+      '2026-01-26': 'Republic Day',
+      '2026-03-04': 'Holi',
+      '2026-03-21': 'Eid-ul-Fitr (tentative)',
+      '2026-04-03': 'Good Friday',
+      '2026-08-15': 'Independence Day',
+      '2026-10-02': 'Gandhi Jayanti',
+      '2026-10-20': 'Dussehra',
+      '2026-11-08': 'Diwali',
+      '2026-12-25': 'Christmas Day',
+      '2027-01-26': 'Republic Day',
+      '2027-08-15': 'Independence Day',
+      '2027-10-02': 'Gandhi Jayanti',
+      '2027-12-25': 'Christmas Day'
+    };
+
     let currentCalDate = new Date();
 
     function renderCalendar() {
@@ -832,6 +921,7 @@
       const tbody = document.getElementById('cal-body');
       tbody.innerHTML = '';
 
+      const monthHolidays = [];
       let row = document.createElement('tr');
       for (let i = 0; i < firstDay; i++) {
         row.appendChild(document.createElement('td'));
@@ -844,12 +934,23 @@
         }
         const cell = document.createElement('td');
         cell.textContent = day;
+
+        const mm = String(month + 1).padStart(2, '0');
+        const dd = String(day).padStart(2, '0');
+        const key = `${year}-${mm}-${dd}`;
+
+        if (holidays[key]) {
+          cell.classList.add('holiday');
+          cell.title = `${day} ${monthNames[month]}: ${holidays[key]}`;
+          monthHolidays.push({ day, name: holidays[key] });
+        }
+
         if (
           day === today.getDate() &&
           month === today.getMonth() &&
           year === today.getFullYear()
         ) {
-          cell.className = 'today';
+          cell.classList.add('today');
         }
         row.appendChild(cell);
       }
@@ -858,6 +959,21 @@
         row.appendChild(document.createElement('td'));
       }
       tbody.appendChild(row);
+
+      // Render Holidays Below Calendar
+      const listEl = document.getElementById('holiday-list');
+      if (monthHolidays.length === 0) {
+        listEl.innerHTML = `<div style="font-size:0.84rem; color:#64748b;">No major holidays listed for ${monthNames[month]}.</div>`;
+      } else {
+        listEl.innerHTML = monthHolidays
+          .map(h => `
+            <div class="holiday-item">
+              <span class="holiday-date-pill">${h.day} ${monthNames[month].slice(0, 3)}</span>
+              <span>${h.name}</span>
+            </div>
+          `)
+          .join('');
+      }
     }
 
     function changeMonth(step) {
