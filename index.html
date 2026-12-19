@@ -354,7 +354,32 @@
       <div class="goal-card"><h4>Respect</h4><p>I care about others and choose to be kind.</p></div>
     </div>
   </section>
+<section id="live-utility">
+  <div class="section-title">
+    <h2>Live Clock &amp; School Calendar</h2>
+    <p>Real-time IST clock aur interactive monthly calendar.</p>
+  </div>
 
+  <div class="utility-grid">
+    <div class="widget-card" style="display:flex; flex-direction:column; justify-content:center;">
+      <span class="live-badge">● LIVE TIME • IST</span>
+      <div id="live-time">--:--:-- --</div>
+      <div id="live-date">Loading date...</div>
+    </div>
+
+    <div class="widget-card">
+      <div class="cal-header">
+        <button class="cal-btn" onclick="changeMonth(-1)">&#9664;</button>
+        <h3 id="cal-month-year">Month Year</h3>
+        <button class="cal-btn" onclick="changeMonth(1)">&#9654;</button>
+      </div>
+      <div class="cal-days">
+        <div>Sun</div><div>Mon</div><div>Tue</div><div>Wed</div><div>Thu</div><div>Fri</div><div>Sat</div>
+      </div>
+      <div class="cal-grid" id="cal-dates"></div>
+    </div>
+  </div>
+</section>
   <footer>
     <strong>WonderNest Preschool</strong> • Sample 3D Interactive Concept by Vicky
   </footer>
@@ -446,5 +471,69 @@ function changeMonth(step) {
 }
 
 renderCalendar();
+    <script>
+// Live IST Clock
+function updateClock() {
+  const now = new Date();
+  const timeStr = now.toLocaleTimeString('en-IN', {
+    timeZone: 'Asia/Kolkata',
+    hour: '2-digit',
+    minute: '2-digit',
+    second: '2-digit',
+    hour12: true
+  });
+  const dateStr = now.toLocaleDateString('en-IN', {
+    timeZone: 'Asia/Kolkata',
+    weekday: 'long',
+    day: 'numeric',
+    month: 'long',
+    year: 'numeric'
+  });
+  document.getElementById('live-time').textContent = timeStr.toUpperCase();
+  document.getElementById('live-date').textContent = dateStr;
+}
+updateClock();
+setInterval(updateClock, 1000);
+
+// Interactive Monthly Calendar
+let currentCalDate = new Date();
+
+function renderCalendar() {
+  const year = currentCalDate.getFullYear();
+  const month = currentCalDate.getMonth();
+  const today = new Date();
+
+  const monthNames = [
+    'January', 'February', 'March', 'April', 'May', 'June',
+    'July', 'August', 'September', 'October', 'November', 'December'
+  ];
+  document.getElementById('cal-month-year').textContent = `${monthNames[month]} ${year}`;
+
+  const firstDay = new Date(year, month, 1).getDay();
+  const daysInMonth = new Date(year, month + 1, 0).getDate();
+
+  const grid = document.getElementById('cal-dates');
+  grid.innerHTML = '';
+
+  for (let i = 0; i < firstDay; i++) {
+    grid.innerHTML += '<div></div>';
+  }
+
+  for (let day = 1; day <= daysInMonth; day++) {
+    const isToday =
+      day === today.getDate() &&
+      month === today.getMonth() &&
+      year === today.getFullYear();
+    grid.innerHTML += `<div class="${isToday ? 'today' : ''}">${day}</div>`;
+  }
+}
+
+function changeMonth(step) {
+  currentCalDate.setMonth(currentCalDate.getMonth() + step);
+  renderCalendar();
+}
+
+renderCalendar();
+</script>
 </body>
 </html>
