@@ -384,5 +384,67 @@
       btn.classList.add('active');
     }
   </script>
+  // Live IST Clock
+function updateClock() {
+  const now = new Date();
+  const timeStr = now.toLocaleTimeString('en-IN', {
+    timeZone: 'Asia/Kolkata',
+    hour: '2-digit',
+    minute: '2-digit',
+    second: '2-digit',
+    hour12: true
+  });
+  const dateStr = now.toLocaleDateString('en-IN', {
+    timeZone: 'Asia/Kolkata',
+    weekday: 'long',
+    day: 'numeric',
+    month: 'long',
+    year: 'numeric'
+  });
+  document.getElementById('live-time').textContent = timeStr.toUpperCase();
+  document.getElementById('live-date').textContent = dateStr;
+}
+updateClock();
+setInterval(updateClock, 1000);
+
+// Interactive Monthly Calendar
+let currentCalDate = new Date();
+
+function renderCalendar() {
+  const year = currentCalDate.getFullYear();
+  const month = currentCalDate.getMonth();
+  const today = new Date();
+
+  const monthNames = [
+    'January', 'February', 'March', 'April', 'May', 'June',
+    'July', 'August', 'September', 'October', 'November', 'December'
+  ];
+  document.getElementById('cal-month-year').textContent = `${monthNames[month]} ${year}`;
+
+  const firstDay = new Date(year, month, 1).getDay();
+  const daysInMonth = new Date(year, month + 1, 0).getDate();
+
+  const grid = document.getElementById('cal-dates');
+  grid.innerHTML = '';
+
+  for (let i = 0; i < firstDay; i++) {
+    grid.innerHTML += '<div></div>';
+  }
+
+  for (let day = 1; day <= daysInMonth; day++) {
+    const isToday =
+      day === today.getDate() &&
+      month === today.getMonth() &&
+      year === today.getFullYear();
+    grid.innerHTML += `<div class="${isToday ? 'today' : ''}">${day}</div>`;
+  }
+}
+
+function changeMonth(step) {
+  currentCalDate.setMonth(currentCalDate.getMonth() + step);
+  renderCalendar();
+}
+
+renderCalendar();
 </body>
 </html>
