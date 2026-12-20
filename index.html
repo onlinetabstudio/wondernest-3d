@@ -582,6 +582,27 @@
       white-space: nowrap;
     }
 
+    /* Click Sparkle Burst Animation (Kids Friendly) */
+    .click-spark {
+      position: fixed;
+      pointer-events: none;
+      z-index: 9999;
+      font-size: 16px;
+      transform: translate(-50%, -50%) scale(0.6);
+      animation: sparkPop 0.75s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes sparkPop {
+      0% {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(0.6) rotate(0deg);
+      }
+      100% {
+        opacity: 0;
+        transform: translate(calc(-50% + var(--tx)), calc(-50% + var(--ty))) scale(1.25) rotate(140deg);
+      }
+    }
+
     /* Footer */
     footer {
       text-align: center;
@@ -885,7 +906,7 @@
     updateClock();
     setInterval(updateClock, 1000);
 
-    // 5. Interactive Boxed Monthly Calendar with National Holidays
+    // 5. Interactive Boxed Monthly Calendar with National + Festival Holidays
     const holidays = {
       // 2026 Holidays (National + Major Festivals)
       '2026-01-01': 'New Year\'s Day',
@@ -996,6 +1017,34 @@
     }
 
     renderCalendar();
+
+    // 6. Cute Sparkle Burst on Any Link / Button Click
+    document.addEventListener('click', (e) => {
+      const target = e.target.closest('a, button');
+      if (!target) return;
+
+      const shapes = ['★', '✦', '●', '✿', '✨'];
+      const colors = ['#f59e0b', '#ec4899', '#3b82f6', '#10b981', '#8b5cf6', '#f97316'];
+      const count = 10;
+
+      for (let i = 0; i < count; i++) {
+        const spark = document.createElement('span');
+        spark.className = 'click-spark';
+        spark.textContent = shapes[Math.floor(Math.random() * shapes.length)];
+        spark.style.color = colors[Math.floor(Math.random() * colors.length)];
+        spark.style.left = `${e.clientX}px`;
+        spark.style.top = `${e.clientY}px`;
+        spark.style.fontSize = `${12 + Math.random() * 10}px`;
+
+        const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.4;
+        const distance = 35 + Math.random() * 45;
+        spark.style.setProperty('--tx', `${Math.cos(angle) * distance}px`);
+        spark.style.setProperty('--ty', `${Math.sin(angle) * distance}px`);
+
+        document.body.appendChild(spark);
+        setTimeout(() => spark.remove(), 760);
+      }
+    });
   </script>
 </body>
 </html>
